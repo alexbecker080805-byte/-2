@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Oswald', sans-serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f4eedc;
+    color: #1e1c1a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Used only where text floats directly over 3D terrain / map */
+.hud-text-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(20, 18, 15, 0.92);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================================
+   Hand-Inked Parchment Sketchbook UI System
+   ============================================================================ */
+
+/* Outer sketchbook paper margin framing the 3D viewport */
+.sketch-viewport-frame {
+  border: 6px solid #f5efdf;
+  box-shadow:
+    inset 0 0 0 2px #1e1c1a,
+    inset 0 0 0 5px #f5efdf,
+    inset 0 0 0 6.5px rgba(30, 28, 26, 0.65);
+}
+
+@layer components {
+/* Modal / Floating Sketchbook Parchment Panel with graph grid & double ink border */
+.kr-panel {
+  color: #1e1c1a;
+  background-color: #f6f0e0;
+  background-image:
+    linear-gradient(rgba(110, 98, 76, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 98, 76, 0.085) 1px, transparent 1px),
+    linear-gradient(180deg, #faf5e7 0%, #efe6cf 100%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  border: 2px solid #1e1c1a;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px #f8f3e5,
+    inset 0 0 0 3.5px rgba(30, 28, 26, 0.45),
+    0 10px 26px rgba(24, 20, 14, 0.34),
+    2px 3px 0 rgba(30, 28, 26, 0.25);
+}
+
+/* Top HUD / Inspector Parchment Card with sketchy double ink border */
+.kr-plaque {
+  color: #1e1c1a;
+  background-color: #f7f2e3;
+  background-image:
+    linear-gradient(rgba(110, 98, 76, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 98, 76, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #fbf7ea 0%, #efe6d0 100%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  border: 2px solid #1e1c1a;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1.5px #f9f5e8,
+    inset 0 0 0 2.8px rgba(30, 28, 26, 0.38),
+    0 4px 12px rgba(24, 20, 14, 0.22),
+    2px 2px 0 rgba(30, 28, 26, 0.22);
+}
+
+/* Sketchbook Tower Card in bottom dock */
+.kr-wood-slot {
+  color: #1e1c1a;
+  background-color: #faf5e7;
+  background-image:
+    linear-gradient(rgba(110, 98, 76, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 98, 76, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #fcf9ef 0%, #efe6d1 100%);
+  background-size: 14px 14px, 14px 14px, 100% 100%;
+  border: 2px solid #1e1c1a;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1.5px #fcf8ec,
+    inset 0 0 0 2.5px rgba(30, 28, 26, 0.32),
+    2px 2px 0 rgba(30, 28, 26, 0.28);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.kr-wood-slot-selected {
+  color: #1e1c1a;
+  background-color: #fef3c7;
+  background-image: linear-gradient(180deg, #fff8dc 0%, #f8df96 100%);
+  border: 2.5px solid #1e1c1a;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1.5px #fffbeb,
+    inset 0 0 0 3px #b45309,
+    0 0 14px rgba(217, 119, 6, 0.38),
+    2px 3px 0 rgba(30, 28, 26, 0.35);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+/* Wide bottom info bar matching sketchbook parchment HUD */
+.kr-stat-bar {
+  color: #1e1c1a;
+  background-color: #f7f2e3;
+  background-image:
+    linear-gradient(rgba(110, 98, 76, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 98, 76, 0.075) 1px, transparent 1px),
+    linear-gradient(180deg, #fcf8ec 0%, #eee4cc 100%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  border: 2px solid #1e1c1a;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1.5px #faf6ea,
+    inset 0 0 0 2.8px rgba(30, 28, 26, 0.4),
+    0 6px 18px rgba(24, 20, 14, 0.28),
+    2px 2px 0 rgba(30, 28, 26, 0.24);
+}
+}
+
+/* Ink-rimmed parchment price badge attached under radial wheel buttons */
+.kr-price-tag {
+  background: #f9f3e2;
+  border: 1.5px solid #1e1c1a;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(24, 20, 14, 0.28);
+}
+
+/* Continuous bottom parchment dock rail matching mockup */
+.kr-bottom-rail {
+  color: #1e1c1a;
+  background-color: #f5efdf;
+  background-image:
+    linear-gradient(rgba(110, 98, 76, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 98, 76, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #f9f4e6 0%, #ece2ca 100%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  border-top: 2px solid #1e1c1a;
+  box-shadow:
+    inset 0 2px 0 #faf6eb,
+    inset 0 3.5px 0 rgba(30, 28, 26, 0.38),
+    0 -4px 16px rgba(24, 20, 14, 0.22);
+}
+
+/* Inner note / inset card on parchment modals */
+.kr-parchment {
+  background: linear-gradient(180deg, #fdfaf0 0%, #f1e8d3 100%);
+  border: 1.8px solid #1e1c1a;
+  border-radius: 5px;
+  color: #1e1c1a;
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 28, 26, 0.14),
+    1.5px 2px 0 rgba(30, 28, 26, 0.18);
+}
+
+/* Primary action button (warm sunlit gold-parchment with crisp dark ink outline) */
+.kr-btn-gold {
+  background: linear-gradient(180deg, #fce28b 0%, #eab949 100%);
+  border: 2px solid #1e1c1a;
+  border-bottom: 3px solid #1e1c1a;
+  border-radius: 5px;
+  color: #1e160a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 235, 0.8),
+    inset 0 0 0 1.5px rgba(120, 75, 12, 0.22),
+    2px 2px 0 rgba(30, 28, 26, 0.25);
+  transition: box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.kr-btn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #feea9e 0%, #f0c558 100%);
+}
+
+.kr-btn-gold:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+/* Utility / Secondary button (cream parchment with crisp charcoal ink border) */
+.kr-btn-iron {
+  background: linear-gradient(180deg, #fcf8ec 0%, #ede4ce 100%);
+  border: 2px solid #1e1c1a;
+  border-bottom: 3px solid #1e1c1a;
+  border-radius: 5px;
+  color: #1e1c1a;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1.2px rgba(30, 28, 26, 0.16),
+    1.5px 2px 0 rgba(30, 28, 26, 0.22);
+  transition: box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.kr-btn-iron:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fffdf4 0%, #f6ebd1 100%);
+}
+
+.kr-btn-iron:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+/* Destructive / Sell seal button */
+.kr-btn-crimson {
+  background: linear-gradient(180deg, #ef6666 0%, #c53030 100%);
+  border: 2px solid #1e1c1a;
+  border-bottom: 3px solid #1e1c1a;
+  border-radius: 5px;
+  color: #fffaf9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 225, 225, 0.45),
+    1.5px 2px 0 rgba(30, 28, 26, 0.28);
+  transition: box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.kr-btn-crimson:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f47777 0%, #d43838 100%);
+}
+
+/* Universal green blurred hover outline for all rectangular interactive controls & cards */
+button:not(:disabled):not(.kr-shape-hover):hover,
+.kr-hover-card:hover {
+  border-color: #16a34a !important;
+  box-shadow:
+    0 0 0 2px rgba(34, 197, 94, 0.92),
+    0 0 13px 3px rgba(34, 197, 94, 0.56) !important;
+}
+
+/* Green blurred hover outline following exact contour of round medallions & SVG shields */
+.kr-shape-hover {
+  transition: filter 150ms ease;
+}
+
+.kr-shape-hover:hover:not(:disabled) {
+  filter:
+    drop-shadow(0 0 2px rgba(22, 163, 74, 0.98))
+    drop-shadow(0 0 8px rgba(34, 197, 94, 0.78));
+}
+
+/* Custom subtle scrollbars for modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(214, 203, 178, 0.45);
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(66, 58, 46, 0.48);
+  border-radius: 3px;
+}

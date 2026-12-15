@@ -1,0 +1,6 @@
+{
+  "name": "Бастион: Рубежи — 3D Tower Defense",
+  "description": "Тактическая 3D-игра в жанре Tower Defense с 10 уровнями, боссами на каждом 5-м уровне, улучшением башен, достижениями и таблицей лидеров.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
